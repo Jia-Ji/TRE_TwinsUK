@@ -1,0 +1,288 @@
+Code,System,Description,Category,MACE,Broad_CVD,Note,Data_source,Match_type,CVM
+I210,ICD-10,Acute transmural myocardial infarction of anterior wall,MI / coronary,Main,Main,STEMI,HES,Exact,No
+I211,ICD-10,Acute transmural myocardial infarction of inferior wall,MI / coronary,Main,Main,STEMI,HES,Exact,No
+I212,ICD-10,Acute transmural myocardial infarction of other sites,MI / coronary,Main,Main,STEMI,HES,Exact,No
+I213,ICD-10,Acute transmural myocardial infarction of unspecified site,MI / coronary,Main,Main,STEMI,HES,Exact,No
+I214,ICD-10,Acute subendocardial myocardial infarction,MI / coronary,Main,Main,NSTEMI,HES,Exact,No
+I219,ICD-10,"Acute myocardial infarction, unspecified",MI / coronary,Main,Main,,HES,Exact,No
+I220,ICD-10,Subsequent myocardial infarction of anterior wall,MI / coronary,Main,Main,Reinfarction within 4 weeks,HES,Exact,No
+I221,ICD-10,Subsequent myocardial infarction of inferior wall,MI / coronary,Main,Main,,HES,Exact,No
+I228,ICD-10,Subsequent myocardial infarction of other sites,MI / coronary,Main,Main,,HES,Exact,No
+I229,ICD-10,Subsequent myocardial infarction of unspecified site,MI / coronary,Main,Main,,HES,Exact,No
+I230,ICD-10,Haemopericardium as current complication following acute myocardial infarction,MI / coronary,No,Main,MI complications: usually coded with I21/I22,HES,Exact,No
+I231,ICD-10,Atrial septal defect as current complication following acute myocardial infarction,MI / coronary,No,Main,,HES,Exact,No
+I232,ICD-10,Ventricular septal defect as current complication following acute myocardial infarction,MI / coronary,No,Main,,HES,Exact,No
+I233,ICD-10,Rupture of cardiac wall without haemopericardium as current complication following acute myocardial infarction,MI / coronary,No,Main,,HES,Exact,No
+I234,ICD-10,Rupture of chordae tendineae as current complication following acute myocardial infarction,MI / coronary,No,Main,,HES,Exact,No
+I235,ICD-10,Rupture of papillary muscle as current complication following acute myocardial infarction,MI / coronary,No,Main,,HES,Exact,No
+I236,ICD-10,"Thrombosis of atrium, auricular appendage, and ventricle as current complications following acute myocardial infarction",MI / coronary,No,Main,,HES,Exact,No
+I238,ICD-10,Other current complications following acute myocardial infarction,MI / coronary,No,Main,,HES,Exact,No
+I240,ICD-10,Coronary thrombosis not resulting in myocardial infarction,Coronary,No,Main,,HES,Exact,No
+I241,ICD-10,Dressler syndrome,Coronary,No,Sensitivity,,HES,Exact,No
+I248,ICD-10,Other forms of acute ischaemic heart disease,Coronary,No,Main,,HES,Exact,No
+I249,ICD-10,"Acute ischaemic heart disease, unspecified",Coronary,No,Main,,HES,Exact,No
+I200,ICD-10,Unstable angina,Coronary,No,Main,Add to MACE only if your definition includes unstable angina,HES,Exact,No
+I201,ICD-10,Angina pectoris with documented spasm,Coronary,No,Main,,HES,Exact,No
+I208,ICD-10,Other forms of angina pectoris,Coronary,No,Main,,HES,Exact,No
+I209,ICD-10,"Angina pectoris, unspecified",Coronary,No,Main,,HES,Exact,No
+I250,ICD-10,"Atherosclerotic cardiovascular disease, so described",Coronary,No,Main,,HES,Exact,No
+I251,ICD-10,Atherosclerotic heart disease,Coronary,No,Main,,HES,Exact,No
+I252,ICD-10,Old myocardial infarction,Coronary,No,Main,History code: never a new event,HES,Exact,No
+I253,ICD-10,Aneurysm of heart,Coronary,No,Main,,HES,Exact,No
+I254,ICD-10,Coronary artery aneurysm and dissection,Coronary,No,Sensitivity,,HES,Exact,No
+I255,ICD-10,Ischaemic cardiomyopathy,Heart failure / cardiomyopathy,Sensitivity,Main,In the NICOR heart failure definition,HES,Exact,No
+I256,ICD-10,Silent myocardial ischaemia,Coronary,No,Main,,HES,Exact,No
+I258,ICD-10,Other forms of chronic ischaemic heart disease,Coronary,No,Main,,HES,Exact,No
+I259,ICD-10,"Chronic ischaemic heart disease, unspecified",Coronary,No,Main,,HES,Exact,No
+I500,ICD-10,Congestive heart failure,Heart failure,Main,Main,,HES,Exact,No
+I501,ICD-10,Left ventricular failure,Heart failure,Main,Main,,HES,Exact,No
+I509,ICD-10,"Heart failure, unspecified",Heart failure,Main,Main,,HES,Exact,No
+I110,ICD-10,Hypertensive heart disease with (congestive) heart failure,Heart failure,Main,Main,Standard narrow HF definition,HES,Exact,No
+I119,ICD-10,Hypertensive heart disease without (congestive) heart failure,Hypertensive heart disease,No,Sensitivity,,HES,Exact,No
+I130,ICD-10,Hypertensive heart and renal disease with (congestive) heart failure,Heart failure,Main,Main,Standard narrow HF definition,HES,Exact,No
+I131,ICD-10,Hypertensive heart and renal disease with renal failure,Hypertensive heart disease,No,Sensitivity,No heart failure,HES,Exact,No
+I132,ICD-10,Hypertensive heart and renal disease with both (congestive) heart failure and renal failure,Heart failure,Main,Main,Standard narrow HF definition,HES,Exact,No
+I139,ICD-10,"Hypertensive heart and renal disease, unspecified",Hypertensive heart disease,No,Sensitivity,,HES,Exact,No
+I420,ICD-10,Dilated cardiomyopathy,Heart failure / cardiomyopathy,Sensitivity,Main,In the NICOR heart failure definition,HES,Exact,No
+I421,ICD-10,Obstructive hypertrophic cardiomyopathy,Heart failure / cardiomyopathy,No,Main,,HES,Exact,No
+I422,ICD-10,Other hypertrophic cardiomyopathy,Heart failure / cardiomyopathy,No,Main,,HES,Exact,No
+I423,ICD-10,Endomyocardial (eosinophilic) disease,Heart failure / cardiomyopathy,No,Main,,HES,Exact,No
+I424,ICD-10,Endocardial fibroelastosis,Heart failure / cardiomyopathy,No,Main,,HES,Exact,No
+I425,ICD-10,Other restrictive cardiomyopathy,Heart failure / cardiomyopathy,No,Main,,HES,Exact,No
+I426,ICD-10,Alcoholic cardiomyopathy,Heart failure / cardiomyopathy,No,Main,,HES,Exact,No
+I427,ICD-10,Cardiomyopathy due to drugs and other external agents,Heart failure / cardiomyopathy,No,Main,,HES,Exact,No
+I428,ICD-10,Other cardiomyopathies,Heart failure / cardiomyopathy,No,Main,,HES,Exact,No
+I429,ICD-10,"Cardiomyopathy, unspecified",Heart failure / cardiomyopathy,Sensitivity,Main,In the NICOR heart failure definition,HES,Exact,No
+I430,ICD-10,Cardiomyopathy in infectious and parasitic diseases classified elsewhere,Heart failure / cardiomyopathy,No,Main,Asterisk (manifestation) code: recorded alongside the underlying condition,HES,Exact,No
+I431,ICD-10,Cardiomyopathy in metabolic diseases,Heart failure / cardiomyopathy,No,Main,Asterisk code,HES,Exact,No
+I432,ICD-10,Cardiomyopathy in nutritional diseases,Heart failure / cardiomyopathy,No,Main,Asterisk code,HES,Exact,No
+I438,ICD-10,Cardiomyopathy in other diseases classified elsewhere,Heart failure / cardiomyopathy,No,Main,Asterisk code,HES,Exact,No
+I460,ICD-10,Cardiac arrest with successful resuscitation,Ventricular arrhythmia,Main,Main,"Includes non-shockable rhythms (asystole, PEA)",HES,Exact,No
+I461,ICD-10,"Sudden cardiac death, so described",Ventricular arrhythmia,Main,Main,,HES,Exact,No
+I469,ICD-10,"Cardiac arrest, unspecified",Ventricular arrhythmia,Main,Main,,HES,Exact,No
+I470,ICD-10,Re-entry ventricular arrhythmia,Ventricular arrhythmia,Main,Main,,HES,Exact,No
+I472,ICD-10,Ventricular tachycardia,Ventricular arrhythmia,Main,Main,,HES,Exact,No
+I490,ICD-10,Ventricular fibrillation and flutter,Ventricular arrhythmia,Main,Main,,HES,Exact,No
+I471,ICD-10,Supraventricular tachycardia,Arrhythmia,No,Main,Not ventricular,HES,Exact,No
+I479,ICD-10,"Paroxysmal tachycardia, unspecified",Arrhythmia,No,Sensitivity,,HES,Exact,No
+I480,ICD-10,Paroxysmal atrial fibrillation,Arrhythmia,No,Main,,HES,Exact,No
+I481,ICD-10,Persistent atrial fibrillation,Arrhythmia,No,Main,,HES,Exact,No
+I482,ICD-10,Chronic atrial fibrillation,Arrhythmia,No,Main,,HES,Exact,No
+I483,ICD-10,Typical atrial flutter,Arrhythmia,No,Main,,HES,Exact,No
+I484,ICD-10,Atypical atrial flutter,Arrhythmia,No,Main,,HES,Exact,No
+I489,ICD-10,"Atrial fibrillation and atrial flutter, unspecified",Arrhythmia,No,Main,,HES,Exact,No
+I491,ICD-10,Atrial premature depolarization,Arrhythmia,No,No,Ectopic beats,HES,Exact,No
+I492,ICD-10,Junctional premature depolarization,Arrhythmia,No,No,Ectopic beats,HES,Exact,No
+I493,ICD-10,Ventricular premature depolarization,Arrhythmia,No,No,Ventricular ectopics: not a VA event,HES,Exact,No
+I494,ICD-10,Other and unspecified premature depolarization,Arrhythmia,No,No,Ectopic beats,HES,Exact,No
+I495,ICD-10,Sick sinus syndrome,Arrhythmia,No,Main,,HES,Exact,No
+I498,ICD-10,Other specified cardiac arrhythmias,Arrhythmia,No,Sensitivity,,HES,Exact,No
+I499,ICD-10,"Cardiac arrhythmia, unspecified",Arrhythmia,No,Sensitivity,,HES,Exact,No
+G450,ICD-10,Vertebro-basilar artery syndrome,Cerebrovascular,Sensitivity,Main,TIA,HES,Exact,No
+G451,ICD-10,Carotid artery syndrome (hemispheric),Cerebrovascular,Sensitivity,Main,TIA,HES,Exact,No
+G452,ICD-10,Multiple and bilateral precerebral artery syndromes,Cerebrovascular,Sensitivity,Main,TIA,HES,Exact,No
+G453,ICD-10,Amaurosis fugax,Cerebrovascular,Sensitivity,Main,,HES,Exact,No
+G454,ICD-10,Transient global amnesia,Cerebrovascular,No,No,Not a TIA,HES,Exact,No
+G458,ICD-10,Other transient cerebral ischaemic attacks and related syndromes,Cerebrovascular,Sensitivity,Main,,HES,Exact,No
+G459,ICD-10,"Transient cerebral ischaemic attack, unspecified",Cerebrovascular,Sensitivity,Main,,HES,Exact,No
+I600,ICD-10,Subarachnoid haemorrhage from carotid siphon and bifurcation,Cerebrovascular,Sensitivity,Main,Some stroke definitions exclude SAH,HES,Exact,No
+I601,ICD-10,Subarachnoid haemorrhage from middle cerebral artery,Cerebrovascular,Sensitivity,Main,,HES,Exact,No
+I602,ICD-10,Subarachnoid haemorrhage from anterior communicating artery,Cerebrovascular,Sensitivity,Main,,HES,Exact,No
+I603,ICD-10,Subarachnoid haemorrhage from posterior communicating artery,Cerebrovascular,Sensitivity,Main,,HES,Exact,No
+I604,ICD-10,Subarachnoid haemorrhage from basilar artery,Cerebrovascular,Sensitivity,Main,,HES,Exact,No
+I605,ICD-10,Subarachnoid haemorrhage from vertebral artery,Cerebrovascular,Sensitivity,Main,,HES,Exact,No
+I606,ICD-10,Subarachnoid haemorrhage from other intracranial arteries,Cerebrovascular,Sensitivity,Main,,HES,Exact,No
+I607,ICD-10,"Subarachnoid haemorrhage from intracranial artery, unspecified",Cerebrovascular,Sensitivity,Main,,HES,Exact,No
+I608,ICD-10,Other subarachnoid haemorrhage,Cerebrovascular,Sensitivity,Main,,HES,Exact,No
+I609,ICD-10,"Subarachnoid haemorrhage, unspecified",Cerebrovascular,Sensitivity,Main,,HES,Exact,No
+I610,ICD-10,"Intracerebral haemorrhage in hemisphere, subcortical",Cerebrovascular,Main,Main,,HES,Exact,No
+I611,ICD-10,"Intracerebral haemorrhage in hemisphere, cortical",Cerebrovascular,Main,Main,,HES,Exact,No
+I612,ICD-10,"Intracerebral haemorrhage in hemisphere, unspecified",Cerebrovascular,Main,Main,,HES,Exact,No
+I613,ICD-10,Intracerebral haemorrhage in brain stem,Cerebrovascular,Main,Main,,HES,Exact,No
+I614,ICD-10,Intracerebral haemorrhage in cerebellum,Cerebrovascular,Main,Main,,HES,Exact,No
+I615,ICD-10,"Intracerebral haemorrhage, intraventricular",Cerebrovascular,Main,Main,,HES,Exact,No
+I616,ICD-10,"Intracerebral haemorrhage, multiple localized",Cerebrovascular,Main,Main,,HES,Exact,No
+I618,ICD-10,Other intracerebral haemorrhage,Cerebrovascular,Main,Main,,HES,Exact,No
+I619,ICD-10,"Intracerebral haemorrhage, unspecified",Cerebrovascular,Main,Main,,HES,Exact,No
+I620,ICD-10,Subdural haemorrhage (acute)(nontraumatic),Cerebrovascular,No,Sensitivity,,HES,Exact,No
+I621,ICD-10,Nontraumatic extradural haemorrhage,Cerebrovascular,No,Sensitivity,,HES,Exact,No
+I629,ICD-10,"Intracranial haemorrhage (nontraumatic), unspecified",Cerebrovascular,No,Sensitivity,,HES,Exact,No
+I630,ICD-10,Cerebral infarction due to thrombosis of precerebral arteries,Cerebrovascular,Main,Main,,HES,Exact,No
+I631,ICD-10,Cerebral infarction due to embolism of precerebral arteries,Cerebrovascular,Main,Main,,HES,Exact,No
+I632,ICD-10,Cerebral infarction due to unspecified occlusion or stenosis of precerebral arteries,Cerebrovascular,Main,Main,,HES,Exact,No
+I633,ICD-10,Cerebral infarction due to thrombosis of cerebral arteries,Cerebrovascular,Main,Main,,HES,Exact,No
+I634,ICD-10,Cerebral infarction due to embolism of cerebral arteries,Cerebrovascular,Main,Main,,HES,Exact,No
+I635,ICD-10,Cerebral infarction due to unspecified occlusion or stenosis of cerebral arteries,Cerebrovascular,Main,Main,,HES,Exact,No
+I636,ICD-10,"Cerebral infarction due to cerebral venous thrombosis, nonpyogenic",Cerebrovascular,Sensitivity,Sensitivity,"Venous, not arterial",HES,Exact,No
+I638,ICD-10,Other cerebral infarction,Cerebrovascular,Main,Main,,HES,Exact,No
+I639,ICD-10,"Cerebral infarction, unspecified",Cerebrovascular,Main,Main,,HES,Exact,No
+I64X,ICD-10,"Stroke, not specified as haemorrhage or infarction",Cerebrovascular,Main,Main,HES uses the filler X,HES,Exact,No
+I650,ICD-10,Occlusion and stenosis of vertebral artery,Cerebrovascular,No,Sensitivity,Not resulting in infarction,HES,Exact,No
+I651,ICD-10,Occlusion and stenosis of basilar artery,Cerebrovascular,No,Sensitivity,,HES,Exact,No
+I652,ICD-10,Occlusion and stenosis of carotid artery,Cerebrovascular,No,Sensitivity,,HES,Exact,No
+I653,ICD-10,Occlusion and stenosis of multiple and bilateral precerebral arteries,Cerebrovascular,No,Sensitivity,,HES,Exact,No
+I658,ICD-10,Occlusion and stenosis of other precerebral artery,Cerebrovascular,No,Sensitivity,,HES,Exact,No
+I659,ICD-10,Occlusion and stenosis of unspecified precerebral artery,Cerebrovascular,No,Sensitivity,,HES,Exact,No
+I660,ICD-10,Occlusion and stenosis of middle cerebral artery,Cerebrovascular,No,Sensitivity,Not resulting in infarction,HES,Exact,No
+I661,ICD-10,Occlusion and stenosis of anterior cerebral artery,Cerebrovascular,No,Sensitivity,,HES,Exact,No
+I662,ICD-10,Occlusion and stenosis of posterior cerebral artery,Cerebrovascular,No,Sensitivity,,HES,Exact,No
+I663,ICD-10,Occlusion and stenosis of cerebellar arteries,Cerebrovascular,No,Sensitivity,,HES,Exact,No
+I664,ICD-10,Occlusion and stenosis of multiple and bilateral cerebral arteries,Cerebrovascular,No,Sensitivity,,HES,Exact,No
+I668,ICD-10,Occlusion and stenosis of other cerebral artery,Cerebrovascular,No,Sensitivity,,HES,Exact,No
+I669,ICD-10,Occlusion and stenosis of unspecified cerebral artery,Cerebrovascular,No,Sensitivity,,HES,Exact,No
+I690,ICD-10,Sequelae of subarachnoid haemorrhage,Cerebrovascular,No,Main,History code,HES,Exact,No
+I691,ICD-10,Sequelae of intracerebral haemorrhage,Cerebrovascular,No,Main,,HES,Exact,No
+I692,ICD-10,Sequelae of other nontraumatic intracranial haemorrhage,Cerebrovascular,No,Main,,HES,Exact,No
+I693,ICD-10,Sequelae of cerebral infarction,Cerebrovascular,No,Main,,HES,Exact,No
+I694,ICD-10,"Sequelae of stroke, not specified as haemorrhage or infarction",Cerebrovascular,No,Main,,HES,Exact,No
+I698,ICD-10,Sequelae of other and unspecified cerebrovascular diseases,Cerebrovascular,No,Main,,HES,Exact,No
+I700,ICD-10,Atherosclerosis of aorta,Peripheral arterial / aortic,No,Sensitivity,Often an incidental imaging finding,HES,Exact,No
+I701,ICD-10,Atherosclerosis of renal artery,Peripheral arterial / aortic,No,Sensitivity,,HES,Exact,No
+I702,ICD-10,Atherosclerosis of arteries of extremities,Peripheral arterial / aortic,No,Main,Peripheral arterial disease,HES,Exact,No
+I708,ICD-10,Atherosclerosis of other arteries,Peripheral arterial / aortic,No,Sensitivity,,HES,Exact,No
+I709,ICD-10,Generalized and unspecified atherosclerosis,Peripheral arterial / aortic,No,Sensitivity,,HES,Exact,No
+I710,ICD-10,Dissection of aorta [any part],Peripheral arterial / aortic,No,Main,,HES,Exact,No
+I711,ICD-10,"Thoracic aortic aneurysm, ruptured",Peripheral arterial / aortic,No,Main,,HES,Exact,No
+I712,ICD-10,"Thoracic aortic aneurysm, without mention of rupture",Peripheral arterial / aortic,No,Main,,HES,Exact,No
+I713,ICD-10,"Abdominal aortic aneurysm, ruptured",Peripheral arterial / aortic,No,Main,,HES,Exact,No
+I714,ICD-10,"Abdominal aortic aneurysm, without mention of rupture",Peripheral arterial / aortic,No,Main,,HES,Exact,No
+I715,ICD-10,"Thoracoabdominal aortic aneurysm, ruptured",Peripheral arterial / aortic,No,Main,,HES,Exact,No
+I716,ICD-10,"Thoracoabdominal aortic aneurysm, without mention of rupture",Peripheral arterial / aortic,No,Main,,HES,Exact,No
+I718,ICD-10,"Aortic aneurysm of unspecified site, ruptured",Peripheral arterial / aortic,No,Main,,HES,Exact,No
+I719,ICD-10,"Aortic aneurysm of unspecified site, without mention of rupture",Peripheral arterial / aortic,No,Main,,HES,Exact,No
+I730,ICD-10,Raynaud syndrome,Peripheral arterial / aortic,No,No,"Vasospastic, not atherosclerotic",HES,Exact,No
+I731,ICD-10,Thromboangiitis obliterans [Buerger],Peripheral arterial / aortic,No,Sensitivity,,HES,Exact,No
+I738,ICD-10,Other specified peripheral vascular diseases,Peripheral arterial / aortic,No,Sensitivity,,HES,Exact,No
+I739,ICD-10,"Peripheral vascular disease, unspecified",Peripheral arterial / aortic,No,Main,,HES,Exact,No
+I740,ICD-10,Embolism and thrombosis of abdominal aorta,Peripheral arterial / aortic,No,Main,,HES,Exact,No
+I741,ICD-10,Embolism and thrombosis of other and unspecified parts of aorta,Peripheral arterial / aortic,No,Main,,HES,Exact,No
+I742,ICD-10,Embolism and thrombosis of arteries of upper extremities,Peripheral arterial / aortic,No,Main,,HES,Exact,No
+I743,ICD-10,Embolism and thrombosis of arteries of lower extremities,Peripheral arterial / aortic,No,Main,,HES,Exact,No
+I744,ICD-10,"Embolism and thrombosis of arteries of extremities, unspecified",Peripheral arterial / aortic,No,Main,,HES,Exact,No
+I745,ICD-10,Embolism and thrombosis of iliac artery,Peripheral arterial / aortic,No,Main,,HES,Exact,No
+I748,ICD-10,Embolism and thrombosis of other arteries,Peripheral arterial / aortic,No,Main,,HES,Exact,No
+I749,ICD-10,Embolism and thrombosis of unspecified artery,Peripheral arterial / aortic,No,Main,,HES,Exact,No
+K401,OPCS-4,Saphenous vein graft replacement of one coronary artery,CABG,Sensitivity,Main,"MACE: emergency admissions only, as fallback",HES,Exact,No
+K402,OPCS-4,Saphenous vein graft replacement of two coronary arteries,CABG,Sensitivity,Main,,HES,Exact,No
+K403,OPCS-4,Saphenous vein graft replacement of three coronary arteries,CABG,Sensitivity,Main,,HES,Exact,No
+K404,OPCS-4,Saphenous vein graft replacement of four or more coronary arteries,CABG,Sensitivity,Main,,HES,Exact,No
+K408,OPCS-4,Other specified saphenous vein graft replacement of coronary artery,CABG,Sensitivity,Main,,HES,Exact,No
+K409,OPCS-4,Unspecified saphenous vein graft replacement of coronary artery,CABG,Sensitivity,Main,,HES,Exact,No
+K411,OPCS-4,Autograft replacement of one coronary artery NEC,CABG,Sensitivity,Main,,HES,Exact,No
+K412,OPCS-4,Autograft replacement of two coronary arteries NEC,CABG,Sensitivity,Main,,HES,Exact,No
+K413,OPCS-4,Autograft replacement of three coronary arteries NEC,CABG,Sensitivity,Main,,HES,Exact,No
+K414,OPCS-4,Autograft replacement of four or more coronary arteries NEC,CABG,Sensitivity,Main,,HES,Exact,No
+K418,OPCS-4,Other specified other autograft replacement of coronary artery,CABG,Sensitivity,Main,,HES,Exact,No
+K419,OPCS-4,Unspecified other autograft replacement of coronary artery,CABG,Sensitivity,Main,,HES,Exact,No
+K421,OPCS-4,Allograft replacement of one coronary artery,CABG,Sensitivity,Main,,HES,Exact,No
+K422,OPCS-4,Allograft replacement of two coronary arteries,CABG,Sensitivity,Main,,HES,Exact,No
+K423,OPCS-4,Allograft replacement of three coronary arteries,CABG,Sensitivity,Main,,HES,Exact,No
+K424,OPCS-4,Allograft replacement of four or more coronary arteries,CABG,Sensitivity,Main,,HES,Exact,No
+K428,OPCS-4,Other specified allograft replacement of coronary artery,CABG,Sensitivity,Main,,HES,Exact,No
+K429,OPCS-4,Unspecified allograft replacement of coronary artery,CABG,Sensitivity,Main,,HES,Exact,No
+K431,OPCS-4,Prosthetic replacement of one coronary artery,CABG,Sensitivity,Main,,HES,Exact,No
+K432,OPCS-4,Prosthetic replacement of two coronary arteries,CABG,Sensitivity,Main,,HES,Exact,No
+K433,OPCS-4,Prosthetic replacement of three coronary arteries,CABG,Sensitivity,Main,,HES,Exact,No
+K434,OPCS-4,Prosthetic replacement of four or more coronary arteries,CABG,Sensitivity,Main,,HES,Exact,No
+K438,OPCS-4,Other specified prosthetic replacement of coronary artery,CABG,Sensitivity,Main,,HES,Exact,No
+K439,OPCS-4,Unspecified prosthetic replacement of coronary artery,CABG,Sensitivity,Main,,HES,Exact,No
+K441,OPCS-4,Replacement of coronary arteries using multiple methods,CABG,Sensitivity,Main,,HES,Exact,No
+K442,OPCS-4,Revision of replacement of coronary artery,CABG,No,Main,Revision implies earlier CABG,HES,Exact,No
+K448,OPCS-4,Other specified other replacement of coronary artery,CABG,Sensitivity,Main,,HES,Exact,No
+K449,OPCS-4,Unspecified other replacement of coronary artery,CABG,Sensitivity,Main,,HES,Exact,No
+K451,OPCS-4,Double anastomosis of mammary arteries to coronary arteries,CABG,Sensitivity,Main,,HES,Exact,No
+K452,OPCS-4,Double anastomosis of thoracic arteries to coronary arteries NEC,CABG,Sensitivity,Main,,HES,Exact,No
+K453,OPCS-4,Anastomosis of mammary artery to left anterior descending coronary artery,CABG,Sensitivity,Main,LIMA-LAD graft,HES,Exact,No
+K454,OPCS-4,Anastomosis of mammary artery to coronary artery NEC,CABG,Sensitivity,Main,,HES,Exact,No
+K455,OPCS-4,Anastomosis of thoracic artery to coronary artery NEC,CABG,Sensitivity,Main,,HES,Exact,No
+K456,OPCS-4,Revision of connection of thoracic artery to coronary artery,CABG,No,Main,Revision implies earlier CABG,HES,Exact,No
+K458,OPCS-4,Other specified connection of thoracic artery to coronary artery,CABG,Sensitivity,Main,,HES,Exact,No
+K459,OPCS-4,Unspecified connection of thoracic artery to coronary artery,CABG,Sensitivity,Main,,HES,Exact,No
+K461,OPCS-4,Double implantation of mammary arteries into heart,CABG,Sensitivity,Main,,HES,Exact,No
+K462,OPCS-4,Double implantation of thoracic arteries into heart NEC,CABG,Sensitivity,Main,,HES,Exact,No
+K463,OPCS-4,Implantation of mammary artery into heart NEC,CABG,Sensitivity,Main,,HES,Exact,No
+K464,OPCS-4,Implantation of thoracic artery into heart NEC,CABG,Sensitivity,Main,,HES,Exact,No
+K465,OPCS-4,Revision of implantation of thoracic artery into heart,CABG,No,Main,Revision implies earlier CABG,HES,Exact,No
+K468,OPCS-4,Other specified other bypass of coronary artery,CABG,Sensitivity,Main,,HES,Exact,No
+K469,OPCS-4,Unspecified other bypass of coronary artery,CABG,Sensitivity,Main,,HES,Exact,No
+K491,OPCS-4,Percutaneous transluminal balloon angioplasty of one coronary artery,PCI,Sensitivity,Main,"MACE: emergency admissions only, as fallback",HES,Exact,No
+K492,OPCS-4,Percutaneous transluminal balloon angioplasty of multiple coronary arteries,PCI,Sensitivity,Main,,HES,Exact,No
+K493,OPCS-4,Percutaneous transluminal balloon angioplasty of bypass graft of coronary artery,PCI,Sensitivity,Main,,HES,Exact,No
+K494,OPCS-4,Percutaneous transluminal cutting balloon angioplasty of coronary artery,PCI,Sensitivity,Main,,HES,Exact,No
+K498,OPCS-4,Other specified transluminal balloon angioplasty of coronary artery,PCI,Sensitivity,Main,,HES,Exact,No
+K499,OPCS-4,Unspecified transluminal balloon angioplasty of coronary artery,PCI,Sensitivity,Main,,HES,Exact,No
+K501,OPCS-4,Percutaneous transluminal laser coronary angioplasty,PCI,Sensitivity,Main,,HES,Exact,No
+K502,OPCS-4,Percutaneous transluminal coronary thrombolysis using streptokinase,PCI,Sensitivity,Main,,HES,Exact,No
+K503,OPCS-4,Percutaneous transluminal injection of therapeutic substance into coronary artery NEC,PCI,Sensitivity,Main,,HES,Exact,No
+K504,OPCS-4,Percutaneous transluminal atherectomy of coronary artery,PCI,Sensitivity,Main,,HES,Exact,No
+K508,OPCS-4,Other specified other therapeutic transluminal operations on coronary artery,PCI,Sensitivity,Main,,HES,Exact,No
+K509,OPCS-4,Unspecified other therapeutic transluminal operations on coronary artery,PCI,Sensitivity,Main,,HES,Exact,No
+K751,OPCS-4,Percutaneous transluminal balloon angioplasty and insertion of 1-2 drug-eluting stents into coronary artery,PCI,Sensitivity,Main,Most common PCI code,HES,Exact,No
+K752,OPCS-4,Percutaneous transluminal balloon angioplasty and insertion of 3 or more drug-eluting stents into coronary artery,PCI,Sensitivity,Main,,HES,Exact,No
+K753,OPCS-4,Percutaneous transluminal balloon angioplasty and insertion of 1-2 stents into coronary artery,PCI,Sensitivity,Main,,HES,Exact,No
+K754,OPCS-4,Percutaneous transluminal balloon angioplasty and insertion of 3 or more stents into coronary artery NEC,PCI,Sensitivity,Main,,HES,Exact,No
+K758,OPCS-4,Other specified percutaneous transluminal balloon angioplasty and insertion of stent into coronary artery,PCI,Sensitivity,Main,,HES,Exact,No
+K759,OPCS-4,Unspecified percutaneous transluminal balloon angioplasty and insertion of stent into coronary artery,PCI,Sensitivity,Main,,HES,Exact,No
+K591,OPCS-4,Implantation of cardioverter defibrillator using one electrode lead,Device: ICD,No,Main,Often primary prevention: not a VA event,HES,Exact,No
+K592,OPCS-4,Implantation of cardioverter defibrillator using two electrode leads,Device: ICD,No,Main,,HES,Exact,No
+K596,OPCS-4,Implantation of cardioverter defibrillator using three electrode leads,Device: ICD,No,Main,CRT-D,HES,Exact,No
+K593,OPCS-4,Resiting of lead of cardioverter defibrillator,Device: ICD,No,Main,Implies existing device,HES,Exact,No
+K594,OPCS-4,Renewal of cardioverter defibrillator NEC,Device: ICD,No,Main,Implies existing device,HES,Exact,No
+K595,OPCS-4,Removal of cardioverter defibrillator,Device: ICD,No,Main,Implies existing device,HES,Exact,No
+K597,OPCS-4,Renewal of cardioverter defibrillator using three electrode leads,Device: ICD,No,Main,Implies existing device,HES,Exact,No
+K598,OPCS-4,Other specified cardioverter defibrillator introduced through the vein,Device: ICD,No,Sensitivity,,HES,Exact,No
+K599,OPCS-4,Unspecified cardioverter defibrillator introduced through the vein,Device: ICD,No,Sensitivity,,HES,Exact,No
+K721,OPCS-4,Implantation of subcutaneous cardioverter defibrillator,Device: ICD,No,Main,,HES,Exact,No
+K722,OPCS-4,Resiting of lead of subcutaneous cardioverter defibrillator,Device: ICD,No,Main,Implies existing device,HES,Exact,No
+K723,OPCS-4,Renewal of subcutaneous cardioverter defibrillator,Device: ICD,No,Main,Implies existing device,HES,Exact,No
+K724,OPCS-4,Removal of subcutaneous cardioverter defibrillator,Device: ICD,No,Main,Implies existing device,HES,Exact,No
+K728,OPCS-4,Other specified other cardioverter defibrillator,Device: ICD,No,Sensitivity,,HES,Exact,No
+K729,OPCS-4,Unspecified other cardioverter defibrillator,Device: ICD,No,Sensitivity,,HES,Exact,No
+K601,OPCS-4,Implantation of intravenous cardiac pacemaker system NEC,Device: pacemaker,No,Main,Mostly bradycardia pacing,HES,Exact,No
+K605,OPCS-4,Implantation of intravenous single chamber cardiac pacemaker system,Device: pacemaker,No,Main,,HES,Exact,No
+K606,OPCS-4,Implantation of intravenous dual chamber cardiac pacemaker system,Device: pacemaker,No,Main,,HES,Exact,No
+K607,OPCS-4,Implantation of intravenous biventricular cardiac pacemaker system,Device: pacemaker,No,Main,CRT-P,HES,Exact,No
+K602,OPCS-4,Resiting of lead of intravenous cardiac pacemaker system,Device: pacemaker,No,Main,Implies existing device,HES,Exact,No
+K603,OPCS-4,Renewal of intravenous cardiac pacemaker system NEC,Device: pacemaker,No,Main,Implies existing device,HES,Exact,No
+K604,OPCS-4,Removal of intravenous cardiac pacemaker system,Device: pacemaker,No,Main,Implies existing device,HES,Exact,No
+K608,OPCS-4,Other specified cardiac pacemaker system introduced through vein,Device: pacemaker,No,Sensitivity,,HES,Exact,No
+K609,OPCS-4,Unspecified cardiac pacemaker system introduced through vein,Device: pacemaker,No,Sensitivity,,HES,Exact,No
+K611,OPCS-4,Implantation of cardiac pacemaker system NEC,Device: pacemaker,No,Main,,HES,Exact,No
+K615,OPCS-4,Implantation of single chamber cardiac pacemaker system,Device: pacemaker,No,Main,,HES,Exact,No
+K616,OPCS-4,Implantation of dual chamber cardiac pacemaker system,Device: pacemaker,No,Main,,HES,Exact,No
+K617,OPCS-4,Implantation of biventricular cardiac pacemaker system,Device: pacemaker,No,Main,CRT-P,HES,Exact,No
+K612,OPCS-4,Resiting of lead of cardiac pacemaker system NEC,Device: pacemaker,No,Main,Implies existing device,HES,Exact,No
+K613,OPCS-4,Renewal of cardiac pacemaker system NEC,Device: pacemaker,No,Main,Implies existing device,HES,Exact,No
+K614,OPCS-4,Removal of cardiac pacemaker system NEC,Device: pacemaker,No,Main,Implies existing device,HES,Exact,No
+K618,OPCS-4,Other specified other cardiac pacemaker system,Device: pacemaker,No,Sensitivity,,HES,Exact,No
+K619,OPCS-4,Unspecified other cardiac pacemaker system,Device: pacemaker,No,Sensitivity,,HES,Exact,No
+K731,OPCS-4,Renewal of intravenous single chamber cardiac pacemaker system,Device: pacemaker,No,Main,Implies existing device (also in OPCS-4.9 and 4.10),HES,Exact,No
+K732,OPCS-4,Renewal of intravenous dual chamber cardiac pacemaker system,Device: pacemaker,No,Main,Implies existing device,HES,Exact,No
+K733,OPCS-4,Renewal of intravenous biventricular cardiac pacemaker,Device: pacemaker,No,Main,Implies existing device,HES,Exact,No
+K734,OPCS-4,Removal of pacemaker lead,Device: pacemaker,No,Main,Implies existing device,HES,Exact,No
+K735,OPCS-4,Insertion of pacemaker lead,Device: pacemaker,No,Main,Usually added to an existing system,HES,Exact,No
+K738,OPCS-4,Other specified other cardiac pacemaker system introduced through vein,Device: pacemaker,No,Sensitivity,,HES,Exact,No
+K739,OPCS-4,Unspecified other cardiac pacemaker system introduced through vein,Device: pacemaker,No,Sensitivity,,HES,Exact,No
+K741,OPCS-4,Renewal of single chamber cardiac pacemaker system NEC,Device: pacemaker,No,Main,Implies existing device (also in OPCS-4.9 and 4.10),HES,Exact,No
+K742,OPCS-4,Renewal of dual chamber cardiac pacemaker system NEC,Device: pacemaker,No,Main,Implies existing device,HES,Exact,No
+K743,OPCS-4,Renewal of biventricular cardiac pacemaker NEC,Device: pacemaker,No,Main,Implies existing device,HES,Exact,No
+K748,OPCS-4,Other specified cardiac pacemaker system,Device: pacemaker,No,Sensitivity,,HES,Exact,No
+K749,OPCS-4,Unspecified cardiac pacemaker system,Device: pacemaker,No,Sensitivity,,HES,Exact,No
+L291,OPCS-4,Replacement of carotid artery using graft,Carotid,No,Main,,HES,Exact,No
+L292,OPCS-4,Intracranial bypass to carotid artery NEC,Carotid,No,Sensitivity,,HES,Exact,No
+L293,OPCS-4,Bypass to carotid artery NEC,Carotid,No,Main,,HES,Exact,No
+L294,OPCS-4,Endarterectomy of carotid artery and patch repair of carotid artery,Carotid,No,Main,Carotid endarterectomy,HES,Exact,No
+L295,OPCS-4,Endarterectomy of carotid artery NEC,Carotid,No,Main,Carotid endarterectomy,HES,Exact,No
+L296,OPCS-4,High-flow interposition extracranial to intracranial bypass from external carotid artery to middle cerebral artery,Carotid,No,Sensitivity,,HES,Exact,No
+L297,OPCS-4,Bypass of carotid artery by anastomosis of superficial temporal artery to middle cerebral artery,Carotid,No,Sensitivity,,HES,Exact,No
+L298,OPCS-4,Other specified reconstruction of carotid artery,Carotid,No,Sensitivity,,HES,Exact,No
+L299,OPCS-4,Unspecified reconstruction of carotid artery,Carotid,No,Sensitivity,,HES,Exact,No
+L311,OPCS-4,Percutaneous transluminal angioplasty of carotid artery,Carotid,No,Main,,HES,Exact,No
+L313,OPCS-4,Endovascular repair of carotid artery,Carotid,No,Main,,HES,Exact,No
+L314,OPCS-4,Percutaneous transluminal insertion of stent into carotid artery,Carotid,No,Main,,HES,Exact,No
+L312,OPCS-4,Arteriography of carotid artery,Carotid,No,No,Diagnostic imaging only,HES,Exact,No
+L318,OPCS-4,Other specified transluminal operations on carotid artery,Carotid,No,Sensitivity,,HES,Exact,No
+L319,OPCS-4,Unspecified transluminal operations on carotid artery,Carotid,No,Sensitivity,,HES,Exact,No
+I,ICD-10,Diseases of the circulatory system (whole of Chapter IX),CV death,Main,Main,Standard CV death definition in trials and observational studies,ONS,Prefix,Main
+R960,ICD-10,Instantaneous death,CV death,Sensitivity,Sensitivity,Unexplained sudden death; often presumed cardiac,ONS,Exact,Sensitivity
+R961,ICD-10,"Death occurring less than 24 hours from onset of symptoms, not otherwise explained",CV death,Sensitivity,Sensitivity,As R96.0,ONS,Exact,Sensitivity
