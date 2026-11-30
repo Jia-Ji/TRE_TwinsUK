@@ -19,7 +19,9 @@ ACTIHEART = ACTIHEART_RELEASE / "Actiheart_Study_GPR_Processed_Files"
 ACTIHEART_SUMMARY = ACTIHEART_RELEASE / "DS00016_Actiheart/Actiheart_Data.xlsx"
 BASELINE_SOURCE = "summary"  # Use workbook dates with raw fallback, or "raw" for all dates.
 SUMMARY_SHEET, SUMMARY_ID, SUMMARY_DATE = "Sheet1", "id", "startdate"
-SUMMARY_DATE_ORIGIN = "1960-01-01"  # Dictionary: numeric startdate is days since this date.
+# This workbook stores calendar dates. Use "1960-01-01" only for a verified
+# export containing numeric days since the Stata date origin.
+SUMMARY_DATE_ORIGIN = None
 TIME_COLUMN, EPOCH_COLUMN = "Real_Time", "timepoint"
 
 # This release was previously reported to share IDs across sources. Configure a
@@ -112,11 +114,15 @@ def actiheart_baselines():
         raw_date = summary[SUMMARY_DATE]
         text = raw_date.astype("string").str.strip()
         numeric = text.str.fullmatch(r"-?\d{1,5}(?:\.0+)?", na=False)
-        parsed = dates(raw_date.where(~numeric))
-        elapsed = pd.to_numeric(raw_date.where(numeric), errors="coerce").astype(float)
-        summary_dates = parsed.fillna(pd.to_datetime(
-            elapsed, unit="D", origin=SUMMARY_DATE_ORIGIN, errors="coerce"
-        ))
+        summary_dates = dates(text.where(~numeric))
+        if numeric.any() and SUMMARY_DATE_ORIGIN is not None:
+            elapsed = pd.to_numeric(text[numeric]).astype("int64")
+            summary_dates.loc[numeric] = pd.to_datetime(
+                elapsed, unit="D", origin=SUMMARY_DATE_ORIGIN, errors="coerce"
+            )
+        elif numeric.any():
+            log.warning("Ignoring %d numeric workbook dates because no date origin is configured",
+                        numeric.sum())
         earliest = summary_dates.groupby(summary_ids).min()
         cohort["baseline_date"] = earliest.reindex(cohort.index)
     elif BASELINE_SOURCE == "raw":
