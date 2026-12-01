@@ -29,7 +29,7 @@ TIME_COLUMN, EPOCH_COLUMN = "Real_Time", "timepoint"
 LINKING_FILE = None
 LINKING_ACTIHEART_ID, LINKING_STUDY_ID = "id", "STUDY_ID"
 LINKED_ROSTER = None  # CSV with one row per STUDY_ID.
-ASSUME_ALL_ACTIHEART_LINKED = False  # Opt in only for a provisional analysis.
+ASSUME_ALL_ACTIHEART_LINKED = True  # Provisional assumption for the raw-file cohort.
 # Use None for all three flags if roster membership confirms all sources.
 ROSTER_FLAGS = {"APC": "APC_linked", "OP": "OP_linked", "ONS": "ONS_linked"}
 ROSTER_START = {"APC": None, "OP": None, "ONS": None}
@@ -158,7 +158,7 @@ def actiheart_baselines():
     assumed = roster is None and ASSUME_ALL_ACTIHEART_LINKED
     cohort["linkage_assumed"] = assumed & cohort["STUDY_ID"].notna()
     if assumed:
-        log.warning("Provisionally assuming linkage to all three sources")
+        log.warning("Provisionally assuming all mapped raw-file participants are eligible for linkage to all three sources")
     elif roster is None:
         log.warning("Linkage eligibility is unknown; analysis flags and times will be missing")
     for source in SOURCE_END:
