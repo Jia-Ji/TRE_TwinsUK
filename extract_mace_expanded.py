@@ -29,6 +29,7 @@ TIME_COLUMN, EPOCH_COLUMN = "Real_Time", "timepoint"
 # crosswalk if the TRE uses separate Actiheart and EHR pseudonyms.
 LINKING_FILE = None
 LINKING_ACTIHEART_ID, LINKING_STUDY_ID = "id", "STUDY_ID"
+LINKED_ROSTER = PROJECT / "Resources" / "Successful_Linkage_Cohort_V3.xlsx"
 ROSTER_FLAG = "linkage_2025"
 ROSTER_START = {"APC": None, "OP": None, "ONS": None}
 ROSTER_END = {"APC": None, "OP": None, "ONS": None}
@@ -478,7 +479,6 @@ def build_followup(cohort, events, death):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--linkage-roster", required=True, type=Path, help="Linkage workbook (.xlsx) or CSV")
     parser.add_argument("--linkage-id-column", default="STUDY_ID", help="Roster column containing TRE STUDY_ID values")
     parser.add_argument("--mortality-end", type=pd.Timestamp, default=MORTALITY_END,
                         help="Verified inclusive mortality cutoff in YYYY-MM-DD format")
@@ -487,7 +487,7 @@ def main():
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     log.info("Reading rule table %s", CODE_LIST)
     hes, ons = load_codes()
-    cohort = actiheart_baselines(load_linkage_roster(args.linkage_roster, args.linkage_id_column))
+    cohort = actiheart_baselines(load_linkage_roster(LINKED_ROSTER, args.linkage_id_column))
     cohort_ids = cohort["STUDY_ID"].dropna()
     log.info("Actiheart: %d participants, %d missing baselines, %d mapped STUDY_IDs",
              len(cohort), cohort["baseline_date"].isna().sum(), len(cohort_ids))
