@@ -29,7 +29,7 @@ TIME_COLUMN, EPOCH_COLUMN = "Real_Time", "timepoint"
 # crosswalk if the TRE uses separate Actiheart and EHR pseudonyms.
 LINKING_FILE = None
 LINKING_ACTIHEART_ID, LINKING_STUDY_ID = "id", "STUDY_ID"
-LINKED_ROSTER = PROJECT / "Resources" / "Successful_Linkage_Cohort_V3.xlsx"
+LINKED_ROSTER = PROJECT / "Resources" / "Successful_Linkage_Cohort_V3.csv"
 ROSTER_FLAG = "linkage_2025"
 ROSTER_START = {"APC": None, "OP": None, "ONS": None}
 ROSTER_END = {"APC": None, "OP": None, "ONS": None}
