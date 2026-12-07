@@ -9,9 +9,9 @@ log = logging.getLogger(__name__)
 
 PROJECT = Path("/project")
 FULL_DATA = PROJECT / "Full_Data"
-APC = FULL_DATA / "Admitted_Patient_Care_Data_(HES_APC).csv"
-OP = FULL_DATA / "Outpatient_Care_Data_(HES_OP).csv"
-MORTALITY = FULL_DATA / "Mortality_Data.csv"
+APC = FULL_DATA / "Admitted_Patient_Care_Data_(HES_APC)_V3.csv"
+OP = FULL_DATA / "Outpatient_Care_Data_(HES_OP)_V3.csv"
+MORTALITY = FULL_DATA / "Mortality_Data_V3.csv"
 CODE_LIST = FULL_DATA / "CodesFollowUp_30112026.csv"
 OUTPUT = PROJECT / "DerivedData" / "incremental_mace"
 ACTIHEART_RELEASE = PROJECT / "Internal_Data/I1334_29.08.2025"
@@ -28,10 +28,8 @@ TIME_COLUMN, EPOCH_COLUMN = "Real_Time", "timepoint"
 # crosswalk if the TRE uses separate Actiheart and EHR pseudonyms.
 LINKING_FILE = None
 LINKING_ACTIHEART_ID, LINKING_STUDY_ID = "id", "STUDY_ID"
-LINKED_ROSTER = None  # CSV with one row per STUDY_ID.
-ASSUME_ALL_ACTIHEART_LINKED = True  # Provisional assumption for the raw-file cohort.
-# Use None for all three flags if roster membership confirms all sources.
-ROSTER_FLAGS = {"APC": "APC_linked", "OP": "OP_linked", "ONS": "ONS_linked"}
+LINKED_ROSTER = PROJECT / "Resources" / "Successful_Linkage_Cohort_V3.csv"
+ROSTER_FLAG = "linkage_2025"
 ROSTER_START = {"APC": None, "OP": None, "ONS": None}
 ROSTER_END = {"APC": None, "OP": None, "ONS": None}
 
@@ -41,9 +39,9 @@ APC_SPELL_ID = "SUSSPELLID"  # Set to a verified equivalent header if needed.
 APC_FALLBACK_PROVIDER = None
 EMERGENCY_METHODS = {"21", "22", "23", "24", "25", "28", "2A", "2B", "2D"}
 
-HES_APC_END = pd.Timestamp("2021-03-31")  # Linkage Data User Guide v1.0, researcher supplied.
-HES_OP_END = pd.Timestamp("2021-03-31")  # Same source.
-MORTALITY_END = pd.Timestamp("2023-06-10")  # Researcher-supplied maximum observed death date.
+HES_APC_END = pd.Timestamp("2025-03-31")  # Linkage Data User Guide v1.0, researcher supplied.
+HES_OP_END = pd.Timestamp("2025-03-31")  # Same source.
+MORTALITY_END = pd.Timestamp("2026-06-10")  # Researcher-supplied maximum observed death date.
 COMPOSITE_END = min(HES_APC_END, HES_OP_END, MORTALITY_END)
 SOURCE_END = {"APC": HES_APC_END, "OP": HES_OP_END, "ONS": MORTALITY_END}
 HES_OUTCOMES = {"MACE": "MACE", "MACE_sens": "MACE",
@@ -99,7 +97,43 @@ def raw_baselines(recordings):
     return selected.drop_duplicates("actiheart_id").set_index("actiheart_id")["baseline_date"]
 
 
-def actiheart_baselines():
+def load_linkage_roster(path):
+    log.info("Reading linkage roster %s", path)
+    roster = pd.read_csv(path, dtype="string")
+    roster.columns = roster.columns.str.strip().str.lower()
+    id_column = "study_id"
+    missing = {id_column, ROSTER_FLAG} - set(roster.columns)
+    if missing:
+        raise ValueError(f"{path.name} is missing columns: {', '.join(sorted(missing))}")
+    roster["STUDY_ID"] = ids(roster[id_column])
+    roster = roster.dropna(subset=["STUDY_ID"]).set_index("STUDY_ID", verify_integrity=True)
+    raw_flag = roster[ROSTER_FLAG].str.strip().str.lower().replace("", pd.NA)
+    flags = raw_flag.map({"1": True, "true": True, "yes": True,
+                          "0": False, "false": False, "no": False})
+    if (raw_flag.notna() & flags.isna()).any():
+        raise ValueError(f"{path.name} contains unrecognised {ROSTER_FLAG} values")
+    roster[ROSTER_FLAG] = flags.astype("boolean")
+    return roster
+
+
+def log_unconfirmed_linkage(study_ids, in_roster, linked):
+    reasons = {
+        "linkage_2025 is FALSE": linked.eq(False).fillna(False) & in_roster,
+        "STUDY_ID absent from roster": study_ids.notna() & ~in_roster,
+        "linkage_2025 is blank": in_roster & linked.isna(),
+        "Actiheart ID has no STUDY_ID mapping": study_ids.isna(),
+    }
+    for reason, mask in reasons.items():
+        participants = study_ids[mask]
+        if participants.empty:
+            continue
+        log.warning("Actiheart linkage audit: %d participants; %s", len(participants), reason)
+        for actiheart_id, study_id in participants.items():
+            log.warning("Actiheart linkage audit: actiheart_id=%s, STUDY_ID=%s, reason=%s",
+                        actiheart_id, study_id if pd.notna(study_id) else "missing", reason)
+
+
+def actiheart_baselines(roster):
     paths = sorted(path for path in ACTIHEART.iterdir() if path.is_file()
                    and re.search(r"_GPRProcessedFL(?:Data|Dtata)$", path.stem, re.I))
     if not paths:
@@ -167,35 +201,23 @@ def actiheart_baselines():
             raise ValueError("Expected a one-to-one Actiheart to STUDY_ID crosswalk")
         cohort["STUDY_ID"] = links.set_index(LINKING_ACTIHEART_ID)[LINKING_STUDY_ID].reindex(cohort.index)
 
-    roster = None
-    if LINKED_ROSTER is not None:
-        roster = pd.read_csv(LINKED_ROSTER, dtype="string")
-        roster["STUDY_ID"] = ids(roster["STUDY_ID"])
-        roster = roster.dropna(subset=["STUDY_ID"]).set_index("STUDY_ID", verify_integrity=True)
-    assumed = roster is None and ASSUME_ALL_ACTIHEART_LINKED
-    cohort["linkage_assumed"] = assumed & cohort["STUDY_ID"].notna()
-    if assumed:
-        log.warning("Provisionally assuming all mapped raw-file participants are eligible for linkage to all three sources")
-    elif roster is None:
-        log.warning("Linkage eligibility is unknown; analysis flags and times will be missing")
+    study_ids = cohort["STUDY_ID"]
+    in_roster = study_ids.isin(roster.index)
+    # This roster supplies a single release-wide flag for APC, OP and ONS.
+    linked = study_ids.map(roster[ROSTER_FLAG]).where(in_roster, False).where(study_ids.notna())
+    log_unconfirmed_linkage(study_ids, in_roster, linked)
+    if study_ids.notna().any() and not in_roster.any():
+        raise ValueError("No Actiheart STUDY_IDs match the linkage roster. Check the ID namespace and crosswalk.")
+    log.info("%s roster: %d/%d mapped Actiheart IDs found",
+             ROSTER_FLAG, in_roster.sum(), study_ids.notna().sum())
+    cohort["linkage_assumed"] = False
     for source in SOURCE_END:
-        linked = pd.Series(pd.NA, index=cohort.index, dtype="boolean")
-        if assumed:
-            linked = cohort["STUDY_ID"].notna().astype("boolean")
-        if roster is not None:
-            flag = ROSTER_FLAGS[source]
-            if flag is None:
-                linked = cohort["STUDY_ID"].isin(roster.index).astype("boolean")
-            else:
-                linked = cohort["STUDY_ID"].map(roster[flag].str.strip().str.lower().map(
-                    {"1": True, "true": True, "yes": True, "0": False, "false": False, "no": False}
-                )).astype("boolean").where(cohort["STUDY_ID"].isin(roster.index), False)
         cohort[f"{source}_linked"] = linked
         for label, columns in (("start", ROSTER_START), ("end", ROSTER_END)):
             field = columns[source]
             cohort[f"{source}_linkage_{label}"] = (
                 dates(cohort["STUDY_ID"].map(roster[field])).dt.normalize()
-                if roster is not None and field else pd.NaT
+                if field else pd.NaT
             )
     return cohort
 
@@ -512,7 +534,7 @@ def main():
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     log.info("Reading rule table %s", CODE_LIST)
     hes, ons = load_codes()
-    cohort = actiheart_baselines()
+    cohort = actiheart_baselines(load_linkage_roster(LINKED_ROSTER))
     cohort_ids = cohort["STUDY_ID"].dropna()
     log.info("Actiheart: %d participants, %d missing baselines, %d mapped STUDY_IDs",
              len(cohort), cohort["baseline_date"].isna().sum(), len(cohort_ids))
@@ -569,7 +591,7 @@ def main():
              (out["death_date"].notna() & out["underlying_cause"].isna() & ~out["death_conflict"]).sum())
     for source in SOURCE_END:
         status = out[f"{source}_linked"]
-        log.info("%s linkage: confirmed or assumed eligible=%d, unlinked=%d, unknown=%d",
+        log.info("%s linkage: confirmed eligible=%d, unlinked=%d, unknown=%d",
                  source, status.sum(), status.eq(False).sum(), status.isna().sum())
     for name in OUTCOMES:
         event = out[f"{name}_event"]
