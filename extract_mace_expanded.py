@@ -42,7 +42,7 @@ EMERGENCY_METHODS = {"21", "22", "23", "24", "25", "28", "2A", "2B", "2D"}
 
 HES_APC_END = pd.Timestamp("2025-03-31")  # Linkage Data User Guide v3.0, HES year 2024/25.
 HES_OP_END = pd.Timestamp("2025-03-31")
-MORTALITY_END = pd.Timestamp("2026-06-10")  # Researcher-supplied maximum observed death date.
+MORTALITY_END = pd.Timestamp("2025-06-06")  # Researcher-supplied maximum observed death date.
 SOURCE_END = {"APC": HES_APC_END, "OP": HES_OP_END, "ONS": MORTALITY_END}
 HES_OUTCOMES = {"MACE": "MACE", "MACE_sens": "MACE",
                 "CVD": "Broad_CVD", "CVD_sens": "Broad_CVD"}
