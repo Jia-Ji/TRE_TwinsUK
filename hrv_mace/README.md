@@ -1,5 +1,29 @@
 # TwinsUK Actiheart viewer
 
+## MATLAB desktop
+
+In an approved MATLAB desktop session inside the TRE, open the folder containing
+`view_actiheart.m` and enter this command in the MATLAB Command Window.
+
+```matlab
+view_actiheart
+```
+
+The MATLAB viewer reads the recordings and supplied outcome CSV directly. It
+uses the default paths and mappings documented below. To point it at different
+approved local paths, pass the recording folder and outcome CSV as the first two
+arguments. Run without arguments to use the configured TRE paths. The app
+provides participant search, recording navigation, linked HR and activity axes,
+a clinical timeline and a scrollable endpoint table. Zero HR and activity values
+are displayed as recorded.
+
+`check_matlab_viewer` passed with synthetic CSVs in MATLAB R2024b. It exercised
+the native UI, linked axes, gap handling, the numeric Actiheart ID join, event and
+death markers, and switching between calendar and elapsed-time displays. Native
+desktop interaction and actual-data display remain to be checked in the TRE.
+
+## Python desktop
+
 Run from this directory inside the TRE with approved Python, pandas 2.x or later, matplotlib and a desktop plotting backend.
 
 ```text
